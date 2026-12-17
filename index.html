@@ -49,10 +49,12 @@ import { getFirestore, doc, setDoc, getDoc, collection, query, where, onSnapshot
 
 // 1) Paste your Firebase Web App config here.
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyDiN7w-1DAgWAgU6h7mQsxVvTv84Un5E-4",
+  authDomain: "movie-box-de9ca.firebaseapp.com",
+  projectId: "movie-box-de9ca",
+  storageBucket: "movie-box-de9ca.firebasestorage.app",
+  messagingSenderId: "614641416424",
+  appId: "1:614641416424:web:6d462703e0a4d9bbaf315d"
 };
 const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE") || String(v).includes("YOUR_PROJECT"));
 const authView=document.querySelector("#authView"), appView=document.querySelector("#app");
@@ -67,7 +69,6 @@ document.querySelector("#loginBtn").onclick=async e=>{e.preventDefault();if(!con
 document.querySelector("#signupBtn").onclick=async()=>{if(!configured)return;try{const c=await createUserWithEmailAndPassword(auth,email.value.trim(),password.value);await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,email:c.user.email,createdAt:serverTimestamp()})}catch(err){showError(authError,err.message)}};
 document.querySelector("#logoutBtn").onclick=()=>signOut(auth);
 document.querySelector("#backBtn").onclick=()=>appView.classList.remove("chat-open");
-onAuthStateChanged(auth||{},{next:null},()=>{});
 if(auth) onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(!user){authView.classList.remove("hidden");appView.classList.add("hidden");if(stopChats)stopChats();return}
